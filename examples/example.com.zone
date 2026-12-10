@@ -1,0 +1,32 @@
+$ORIGIN example.com.
+$TTL 3600
+
+; Start of Authority: primary ns, admin mailbox, serial + timers.
+@       IN SOA ns1.example.com. hostmaster.example.com. (
+                2026121001 ; serial
+                7200       ; refresh
+                3600       ; retry
+                1209600    ; expire
+                3600 )     ; negative-cache TTL
+
+; Name servers for the zone.
+@       IN NS ns1.example.com.
+@       IN NS ns2.example.com.
+ns1     IN A 192.0.2.53
+ns2     IN A 192.0.2.54
+ns1     IN AAAA 2001:db8::53
+
+; Apex and web hosts.
+@       IN A 192.0.2.10
+@       IN AAAA 2001:db8::10
+@       IN MX 10 mail.example.com.
+@       IN MX 20 mail2.example.com.
+@       IN TXT "v=spf1 mx -all"
+www     IN A 192.0.2.10
+www     IN AAAA 2001:db8::10
+mail    IN A 192.0.2.25
+mail2   IN A 192.0.2.26
+blog    IN CNAME www.example.com.
+
+; Wildcard: any other host in the zone answers with the web IP.
+*       IN A 192.0.2.99
