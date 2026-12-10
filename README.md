@@ -10,15 +10,15 @@ sight.
 
 ```bash
 # Serve the bundled example zone on 127.0.0.1:5353
-node bin/dnslite serve --zone examples/example.com.zone --port 5353
+node cli/dnslite serve --zone examples/example.com.zone --port 5353
 
 # In another terminal, ask it questions
-node bin/dnslite dig @127.0.0.1 www.example.com. A --port 5353
-node bin/dnslite dig @127.0.0.1 example.com. MX --port 5353
-node bin/dnslite dig @127.0.0.1 blog.example.com. A --port 5353
+node cli/dnslite dig @127.0.0.1 www.example.com. A --port 5353
+node cli/dnslite dig @127.0.0.1 example.com. MX --port 5353
+node cli/dnslite dig @127.0.0.1 blog.example.com. A --port 5353
 
 # Validate a zone file before serving it
-node bin/dnslite check examples/example.com.zone
+node cli/dnslite check examples/example.com.zone
 # OK example.com.zone: origin example.com., 17 records, 8 names, SOA serial 2026121001
 ```
 
@@ -43,7 +43,7 @@ on 53.
   truncated with the TC flag set so clients retry over TCP; malformed
   packets get FORMERR when the query id is still readable; every query is
   counted and can be logged as JSONL (`--log queries.jsonl`).
-- **CLI** (`src/cli.js`, `bin/dnslite`) — `serve`, `dig`, `check`,
+- **CLI** (`src/cli.js`, `cli/dnslite`) — `serve`, `dig`, `check`,
   `--help`, `--version`.
 
 ## Zone file format
@@ -94,7 +94,7 @@ DNS_LIVE=1 npm test # also runs the two live UDP/TCP round-trip tests
 ## Project structure
 
 ```
-bin/dnslite            CLI entry point
+cli/dnslite            CLI entry point
 src/
   codec.js             RFC 1035 wire codec (encode/decode, IPv6, RDATA)
   zone.js              Zone file parser + in-memory zone store
